@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật Trần Ngọc Bảo Hân (8/12) 🎂</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #f3a4c4 0%, #e7b5e8 52%, #c9c3f5 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+      transition: background 1.2s ease;
+    }
+    body.firework-mode {
+      background: #0d0d1a;
+    }
+    body.pastel-mode {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a18cd1 100%);
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Màn hình 1: Giống hệt ảnh mẫu */
+    #readyScreen {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      animation: fadeIn 0.8s ease;
+    }
+    .gift-emoji {
+      font-size: 72px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.12));
+      animation: floatGift 2.4s ease-in-out infinite;
+    }
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    #readyScreen h2 {
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(170, 60, 120, 0.25);
+    }
+    .heart-emoji {
+      font-size: 24px;
+      margin: 10px 0 14px;
+    }
+    .sub-desc {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 34px;
+      padding: 0 10px;
+      text-shadow: 0 1px 6px rgba(140, 50, 110, 0.2);
+    }
+    .ready-btn {
+      background: #ffffff;
+      color: #d65a9c;
+      border: none;
+      padding: 16px 36px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(160, 50, 120, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ready-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(160, 50, 120, 0.25);
+    }
+    .ready-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Màn hình 2: Chữ Happy Birthday giữa pháo hoa */
+    #hbdBanner {
+      display: none;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #hbdBanner h1 {
+      font-size: 38px;
+      font-weight: 900;
+      background: linear-gradient(to right, #ff9a9e, #fecfef, #f6d365, #fda085);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 30px rgba(255, 105, 180, 0.5);
+      line-height: 1.3;
+    }
+    .date-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 18px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffeaa7;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.3); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Màn hình 3: Thiệp chính */
+    #mainCard {
+      display: none;
+      position: relative;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      animation: popIn 0.8s ease-out;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .cake {
+      font-size: 56px;
+      margin-bottom: 6px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .birthday-badge {
+      display: inline-block;
+      background: #ffe3ec;
+      color: #c2255c;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    #mainCard h1 {
+      color: #d63384;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .name {
+      color: #6f42c1;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .photo-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 22px 8px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      width: 170px;
+      transition: transform 0.3s ease;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-4deg); }
+    .polaroid:nth-child(2) { transform: rotate(4deg); }
+    .polaroid:hover {
+      transform: scale(1.08) rotate(0deg);
+      z-index: 5;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .polaroid span {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #666;
+      font-weight: 600;
+    }
+    p {
+      color: #444;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 12px 0 22px;
+    }
+    .highlight {
+      color: #d63384;
+      font-weight: 700;
+    }
+    .gift-btn {
+      background: linear-gradient(45deg, #ff6b6b, #d63384);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .gift-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(214, 51, 132, 0.4);
+    }
+    .hidden-wish {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      background: #fff0f6;
+      border-radius: 16px;
+      border: 2px dashed #ff85c0;
+      color: #a61e4d;
+      font-weight: 600;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Bước 1: Màn hình mở đầu giống ảnh mẫu -->
+  <div id="readyScreen">
+    <div class="gift-emoji">🎁</div>
+    <h2>Bạn đã sẵn sàng chưa?</h2>
+    <div class="heart-emoji">🩷</div>
+    <p class="sub-desc">Một bất ngờ đặc biệt dành cho Bảo Hân đang chờ phía trước...</p>
+    <button class="ready-btn" onclick="startCelebration()">🎀 SẴN SÀNG 🎀</button>
+  </div>
+
+  <!-- Bước 2: Pháo hoa & Happy Birthday -->
+  <div id="hbdBanner">
+    <h1>🎆 HAPPY BIRTHDAY 🎆<br>TRẦN NGỌC BẢO HÂN! 🎂</h1>
+    <div class="date-tag">✨ 08 / 12 ✨</div>
+  </div>
+
+  <!-- Bước 3: Thiệp chúc mừng & 2 tấm hình -->
+  <div id="mainCard">
+    <div class="cake">🎂</div>
+    <div class="birthday-badge">🎉 Sinh nhật 08/12 🎉</div>
+    <h1>Chúc Mừng Sinh Nhật<br><span class="name">Trần Ngọc Bảo Hân</span> ✨</h1>
+
+    <div class="photo-gallery">
+      <div class="polaroid">
+     <img src="https://i.ibb.co/JWb2PD7M/IMG-3067.jpg" alt="IMG-3067" border="0"></a>
+
+      </div>
+      <div class="polaroid">
+        <img src="https://i.ibb.co/wNJXmfDM/IMG-3069.jpg" alt="IMG-3069" border="0"></a>      </div>
+    </div>
+
+    <p>
+      Chúc Bảo Hân đón sinh nhật <strong>8/12</strong> thật nhiều niềm vui, luôn xinh đẹp, rạng rỡ và đặc biệt là <span class="highlight">ngày càng học giỏi</span>, điểm cao ngút ngàn, mọi kỳ thi đều vượt qua nhẹ nhàng nhé!
+    </p>
+
+
+  <script>
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let mode = 'idle';
+    let fireworks = [];
+    let particles = [];
+    const colors = ['#ff4d4d', '#ffaf40', '#fffa65', '#32ff7e', '#18dcff', '#7d5fff', '#ff9ff3'];
+
+    function playBirthdayMelody() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        const notes = [
+          [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.0],
+          [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.0]
+        ];
+        let time = audioCtx.currentTime + 0.1;
+        notes.forEach(([freq, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.15, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(time);
+          osc.stop(time + dur);
+          time += dur + 0.05;
+        });
+      } catch (e) {}
+    }
+
+    function spawnFirework() {
+      const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+      const y = Math.random() * (canvas.height * 0.5) + canvas.height * 0.1;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.PI * 2 * i) / 65;
+        const speed = Math.random() * 5 + 2;
+        fireworks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function createConfetti(count = 80) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: Math.random() * 2 - 1,
+          angle: Math.random() * 360
+        });
+      }
+    }
+
+    function animate() {
+      if (mode === 'fireworks') {
+        ctx.fillStyle = 'rgba(13, 13, 26, 0.2)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const f = fireworks[i];
+        f.x += f.vx;
+        f.y += f.vy;
+        f.vy += 0.05;
+        f.alpha -= 0.015;
+        ctx.globalAlpha = Math.max(0, f.alpha);
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        if (f.alpha <= 0) fireworks.splice(i, 1);
+      }
+
+      particles.forEach((p, index) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.angle += 5;
+        ctx.fillStyle = p.color;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+
+        if (p.y > canvas.height) {
+          particles[index].y = -10;
+          particles[index].x = Math.random() * canvas.width;
+        }
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    function startCelebration() {
+      document.getElementById('readyScreen').style.display = 'none';
+      document.body.classList.add('firework-mode');
+      playBirthdayMelody();
+      mode = 'fireworks';
+      spawnFirework();
+      const fwInterval = setInterval(spawnFirework, 450);
+
+      setTimeout(() => {
+        document.getElementById('hbdBanner').style.display = 'block';
+      }, 700);
+
+      setTimeout(() => {
+        clearInterval(fwInterval);
+        document.getElementById('hbdBanner').style.display = 'none';
+        document.body.classList.remove('firework-mode');
+        document.body.classList.add('pastel-mode');
+        mode = 'confetti';
+        createConfetti(80);
+        document.getElementById('mainCard').style.display = 'block';
+      }, 4200);
+    }
+
+    function openGift() {
+      document.getElementById('wishBox').style.display = 'block';
+      createConfetti(100);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
